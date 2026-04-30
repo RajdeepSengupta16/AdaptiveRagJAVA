@@ -1,0 +1,23 @@
+spring:
+  application:
+    name: AdaptiveRagJava
+server:
+  port: 8000
+  data:
+    mongodb:
+      uri: ${MONGODB_URL:mongodb://localhost:27017/adaptive_rag}
+  servlet:
+    multipart:
+      max-file-size: 100MB
+      max-request-size: 100MB
+
+app:
+  openai:
+    api-key: ${OPENAI_API_KEY:}
+  tavily:
+    api-key: ${TAVILY_API_KEY:}
+  qdrant:
+    url: ${QDRANT_URL:http://localhost:6333}
+    api-key: ${QDRANT_API_KEY:}
+    code-collection: ${QDRANT_CODE_COLLECTION:code_documents}
+    docs-collection: ${QDRANT_DOCS_COLLECTION:documents}
